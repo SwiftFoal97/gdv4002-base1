@@ -22,7 +22,12 @@ int main(void) {
 	//
 	// Setup game scene objects here
 	//
-
+	// Create the player spaceship in the centre of the screen
+	addObject("player",
+		glm::vec2(0.0f, 0.0f),
+		0.0f,
+		glm::vec2(0.5f, 0.5f),
+		"Resources\\Textures\\player1_ship.png");
 	
 	//
 	// Set callback functions
