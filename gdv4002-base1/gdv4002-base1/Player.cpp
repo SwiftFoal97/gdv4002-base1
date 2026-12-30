@@ -2,6 +2,7 @@
 #include "Keys.h"
 #include <bitset>
 #include "Engine.h"
+#include "Bullet.h"
 
 extern std::bitset<5> keys;
 
@@ -9,7 +10,8 @@ Player::Player(
     glm::vec2 initPosition,
     float initOrientation,
     glm::vec2 initSize,
-    GLuint initTextureID)
+    GLuint initTextureID,
+    GLuint initBulletTexture)
     : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
 
     velocity = glm::vec2(0.0f, 0.0f);
@@ -17,6 +19,7 @@ Player::Player(
 
     rotationSpeed = 3.0f;
     accelerationSpeed = 2.0f;
+    bulletTexture = initBulletTexture;
     orientation += glm::radians(90.0f);
 }
 

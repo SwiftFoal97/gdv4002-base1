@@ -24,21 +24,26 @@ int main(void) {
 		fprintf(stderr, "Cannot setup game window!!!\n");
 		return initResult; // exit if setup failed
 	}
-	// Load the player spaceship texture
-	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
+    // Load the player spaceship texture
+    GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
 
-	// Create the player object
-	Player* mainPlayer = new Player(
-		glm::vec2(0.0f, 0.0f),
-		0.0f,
-		glm::vec2(0.5f, 0.5f),
-		playerTexture
-	);
-    //Load the asteroid texture
+    // Load the asteroid texture
     GLuint asteroidTexture = loadTexture("Resources\\Textures\\satellite.png");
 
-	// Add the player to the game
-	addObject("player", mainPlayer);
+    // Load the bullet texture
+    GLuint bulletTexture = loadTexture("Resources\\Textures\\satellite.png");
+
+    // Create the player object
+    Player* mainPlayer = new Player(
+        glm::vec2(0.0f, 0.0f),
+        0.0f,
+        glm::vec2(0.5f, 0.5f),
+        playerTexture,
+        bulletTexture
+    );
+
+    // Add the player to the game
+    addObject("player", mainPlayer);
     Asteroid* mainAsteroid = new Asteroid(
         glm::vec2(3.0f, 2.0f),
         0.0f,

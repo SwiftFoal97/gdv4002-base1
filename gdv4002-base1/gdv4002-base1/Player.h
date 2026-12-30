@@ -15,12 +15,14 @@ private:
     float rotationSpeed;
     float accelerationSpeed;
 
+    GLuint bulletTexture;
 public:
 
     Player(glm::vec2 initPosition,
         float initOrientation,
         glm::vec2 initSize,
-        GLuint initTextureID);
+        GLuint initTextureID,
+        GLuint initBulletTexture);
 
     void update(double tDelta) override;
 
