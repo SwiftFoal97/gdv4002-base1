@@ -1,5 +1,6 @@
 #include "Engine.h"
 #include "Player.h"
+#include "Asteroid.h"
 #include "Keys.h"
 #include <bitset>
 // Function prototypes
@@ -33,9 +34,20 @@ int main(void) {
 		glm::vec2(0.5f, 0.5f),
 		playerTexture
 	);
+    //Load the asteroid texture
+    GLuint asteroidTexture = loadTexture("Resources\\Textures\\satellite.png");
 
 	// Add the player to the game
 	addObject("player", mainPlayer);
+    Asteroid* mainAsteroid = new Asteroid(
+        glm::vec2(3.0f, 2.0f),
+        0.0f,
+        glm::vec2(0.5f, 0.5f),
+        asteroidTexture
+    );
+
+    addObject("asteroid", mainAsteroid);
+
 	//
 	// Setup game scene objects here
 	//
