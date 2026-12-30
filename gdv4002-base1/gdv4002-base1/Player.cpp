@@ -16,7 +16,7 @@ Player::Player(
 
     rotationSpeed = 3.0f;
     accelerationSpeed = 2.0f;
-
+    orientation += glm::radians(90.0f);
 }
 
 void Player::update(double tDelta) {
@@ -29,20 +29,24 @@ void Player::update(double tDelta) {
     if (keys.test(Key::D) == true) {
         orientation -= rotationSpeed * (float)tDelta;
     }
-
     // Calculate acceleration
+    acceleration = glm::vec2(0.0f, 0.0f);
+
+    // Forward acceleration - S
+    if (keys.test(Key::S) == true) {
+
+        acceleration.x = -cos(orientation) * accelerationSpeed;
+        acceleration.y = -sin(orientation) * accelerationSpeed;
+
+    }
+
+    // Reverse acceleration - W
     if (keys.test(Key::W) == true) {
 
-        acceleration.x = sin(orientation) * accelerationSpeed;
-        acceleration.y = cos(orientation) * accelerationSpeed;
+        acceleration.x += cos(orientation) * accelerationSpeed;
+        acceleration.y += sin(orientation) * accelerationSpeed;
 
     }
-    else {
-
-        acceleration = glm::vec2(0.0f, 0.0f);
-
-    }
-
     // Update velocity
     velocity += acceleration * (float)tDelta;
 
