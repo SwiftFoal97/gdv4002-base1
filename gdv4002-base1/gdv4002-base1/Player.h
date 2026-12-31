@@ -17,6 +17,9 @@ private:
 
     GLuint bulletTexture;
     float bulletSpeed;
+    float fireCooldown;
+    float fireTimer;
+
 public:
 
     Player(glm::vec2 initPosition,

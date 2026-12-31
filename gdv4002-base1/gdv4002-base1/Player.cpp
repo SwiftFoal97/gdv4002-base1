@@ -24,10 +24,16 @@ Player::Player(
     bulletTexture = initBulletTexture;
     bulletSpeed = 8.0f;
 
+    fireCooldown = 0.3f;
+    fireTimer = 0.0f;
+
     orientation += glm::radians(90.0f);
 }
 
 void Player::update(double tDelta) {
+
+    // Update the firing timer
+    fireTimer += (float)tDelta;
 
     // Rotate the spaceship
     if (keys.test(Key::A) == true) {
@@ -82,9 +88,13 @@ void Player::update(double tDelta) {
         position.y = halfHeight;
     }
 
-    // Fire bullet when Space is pressed
-    if (keys.test(Key::SPACE) == true) {
+    // Fire bullet when Space is pressed and cooldown has finished
+    if (keys.test(Key::SPACE) == true && fireTimer >= fireCooldown) {
+
         fireBullet();
+
+        fireTimer = 0.0f;
+
     }
 
 }
