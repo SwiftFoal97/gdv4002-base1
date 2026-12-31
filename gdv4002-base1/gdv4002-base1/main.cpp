@@ -24,13 +24,16 @@ int main(void) {
     }
 
     // Load the player spaceship texture
-    GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
+    GLuint playerTexture = loadTexture("Resources\\Textures\\player_ship.png");
 
-    // Load the asteroid texture
-    GLuint asteroidTexture = loadTexture("Resources\\Textures\\satellite.png");
+    // Load the new asteroid textures
+    GLuint largeAsteroidTexture = loadTexture("Resources\\Textures\\asteroid_large.png");
+    GLuint mediumAsteroidTexture = loadTexture("Resources\\Textures\\asteroid_medium.png");
+    GLuint smallAsteroidTexture = loadTexture("Resources\\Textures\\asteroid_small.png");
 
     // Load the bullet texture
     GLuint bulletTexture = loadTexture("Resources\\Textures\\satellite.png");
+
 
     // Create the player object
     Player* mainPlayer = new Player(
@@ -50,7 +53,7 @@ int main(void) {
         glm::vec2(3.0f, 2.0f),
         0.0f,
         glm::vec2(0.8f, 0.8f),
-        asteroidTexture,
+        largeAsteroidTexture,
         glm::vec2(0.8f, 0.4f),
         0.5f
     );
@@ -63,7 +66,7 @@ int main(void) {
         glm::vec2(-3.0f, 1.0f),
         0.0f,
         glm::vec2(0.3f, 0.3f),
-        asteroidTexture,
+        smallAsteroidTexture,
         glm::vec2(1.5f, -1.0f),
         -2.0f
     );
@@ -76,17 +79,20 @@ int main(void) {
         glm::vec2(1.0f, -2.0f),
         0.0f,
         glm::vec2(0.5f, 0.5f),
-        asteroidTexture,
+        mediumAsteroidTexture,
         glm::vec2(-1.2f, 0.8f),
         3.0f
     );
+
+    addObject("asteroid", asteroid3);
+
 
     // Create fourth asteroid - small and fast
     Asteroid* asteroid4 = new Asteroid(
         glm::vec2(-2.0f, -3.0f),
         0.0f,
         glm::vec2(0.3f, 0.3f),
-        asteroidTexture,
+        smallAsteroidTexture,
         glm::vec2(-1.4f, 0.7f),
         2.5f
     );
@@ -99,15 +105,12 @@ int main(void) {
         glm::vec2(2.0f, 3.0f),
         0.0f,
         glm::vec2(0.5f, 0.5f),
-        asteroidTexture,
+        mediumAsteroidTexture,
         glm::vec2(0.7f, -1.2f),
         -1.0f
     );
 
     addObject("asteroid", asteroid5);
-
-
-    addObject("asteroid", asteroid3);
 
 
     // Set keyboard handler
@@ -183,4 +186,3 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
         }
     }
 }
-
