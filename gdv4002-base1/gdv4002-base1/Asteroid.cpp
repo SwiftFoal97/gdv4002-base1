@@ -1,3 +1,4 @@
+
 #include "Asteroid.h"
 #include "Engine.h"
 
@@ -5,16 +6,18 @@ Asteroid::Asteroid(
     glm::vec2 initPosition,
     float initOrientation,
     glm::vec2 initSize,
-    GLuint initTextureID)
+    GLuint initTextureID,
+    glm::vec2 initVelocity,
+    float initRotationSpeed)
     : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
 
     // Set the asteroid's movement speed
-    velocity = glm::vec2(1.0f, 0.5f);
+    velocity = initVelocity;
 
     // Set the asteroid's rotation speed
-    rotationSpeed = 1.0f;
-
+    rotationSpeed = initRotationSpeed;
 }
+
 void Asteroid::update(double tDelta) {
 
     // Update asteroid position
@@ -46,5 +49,4 @@ void Asteroid::update(double tDelta) {
     else if (position.y < -halfHeight) {
         position.y = halfHeight;
     }
-
 }

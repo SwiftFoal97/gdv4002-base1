@@ -1,29 +1,28 @@
+
 #include "Engine.h"
 #include "Player.h"
 #include "Asteroid.h"
 #include "Keys.h"
 #include <bitset>
-// Function prototypes
 
-// Global Variables
-
-// Function prototypes
+// Function prototype
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 
-// Global Variables
+// Global variable
 std::bitset<5> keys{ 0x0 };
 
 int main(void) {
 
-	// Initialise the engine (create window, setup OpenGL backend)
-	int initResult = engineInit("GDV4002 - Applied Maths for Games", 1024, 1024);
+    // Initialise the engine
+    int initResult = engineInit("GDV4002 - Applied Maths for Games", 1024, 1024);
 
-	// If the engine initialisation failed report error and exit
-	if (initResult != 0) {
+    // Check if engine initialisation failed
+    if (initResult != 0) {
 
-		fprintf(stderr, "Cannot setup game window!!!\n");
-		return initResult; // exit if setup failed
-	}
+        fprintf(stderr, "Cannot setup game window!!!\n");
+        return initResult;
+    }
+
     // Load the player spaceship texture
     GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
 
@@ -44,34 +43,60 @@ int main(void) {
 
     // Add the player to the game
     addObject("player", mainPlayer);
-    Asteroid* mainAsteroid = new Asteroid(
+
+
+    // Create first asteroid
+    Asteroid* asteroid1 = new Asteroid(
         glm::vec2(3.0f, 2.0f),
         0.0f,
         glm::vec2(0.5f, 0.5f),
-        asteroidTexture
+        asteroidTexture,
+        glm::vec2(1.0f, 0.5f),
+        1.0f
     );
 
-    addObject("asteroid", mainAsteroid);
+    addObject("asteroid", asteroid1);
 
-	//
-	// Setup game scene objects here
-	//
-	
-	
-	//
-	// Set callback functions
-	//
-	setKeyboardHandler(myKeyboardHandler);
 
-	// Enter main loop - this handles update and render calls
-	engineMainLoop();
+    // Create second asteroid
+    Asteroid* asteroid2 = new Asteroid(
+        glm::vec2(-3.0f, 1.0f),
+        0.0f,
+        glm::vec2(0.5f, 0.5f),
+        asteroidTexture,
+        glm::vec2(0.5f, -1.0f),
+        -1.5f
+    );
 
-	// When we quit (close window for example), clean up engine resources
-	engineShutdown();
+    addObject("asteroid", asteroid2);
 
-	// return success :)
-	return 0;
+
+    // Create third asteroid
+    Asteroid* asteroid3 = new Asteroid(
+        glm::vec2(1.0f, -2.0f),
+        0.0f,
+        glm::vec2(0.5f, 0.5f),
+        asteroidTexture,
+        glm::vec2(-1.0f, 0.5f),
+        2.0f
+    );
+
+    addObject("asteroid", asteroid3);
+
+
+    // Set keyboard handler
+    setKeyboardHandler(myKeyboardHandler);
+
+    // Enter main game loop
+    engineMainLoop();
+
+    // Clean up engine resources
+    engineShutdown();
+
+    return 0;
 }
+
+
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
     // Check if a key has been pressed
