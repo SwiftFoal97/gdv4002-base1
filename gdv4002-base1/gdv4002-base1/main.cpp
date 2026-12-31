@@ -45,40 +45,40 @@ int main(void) {
     addObject("player", mainPlayer);
 
 
-    // Create first asteroid
+    // Create first asteroid - large and slow
     Asteroid* asteroid1 = new Asteroid(
         glm::vec2(3.0f, 2.0f),
         0.0f,
-        glm::vec2(0.5f, 0.5f),
+        glm::vec2(0.8f, 0.8f),
         asteroidTexture,
-        glm::vec2(1.0f, 0.5f),
-        1.0f
+        glm::vec2(0.8f, 0.4f),
+        0.5f
     );
 
     addObject("asteroid", asteroid1);
 
 
-    // Create second asteroid
+    // Create second asteroid - small and fast
     Asteroid* asteroid2 = new Asteroid(
         glm::vec2(-3.0f, 1.0f),
         0.0f,
-        glm::vec2(0.5f, 0.5f),
+        glm::vec2(0.3f, 0.3f),
         asteroidTexture,
-        glm::vec2(0.5f, -1.0f),
-        -1.5f
+        glm::vec2(1.5f, -1.0f),
+        -2.0f
     );
 
     addObject("asteroid", asteroid2);
 
 
-    // Create third asteroid
+    // Create third asteroid - medium size and fast rotation
     Asteroid* asteroid3 = new Asteroid(
         glm::vec2(1.0f, -2.0f),
         0.0f,
         glm::vec2(0.5f, 0.5f),
         asteroidTexture,
-        glm::vec2(-1.0f, 0.5f),
-        2.0f
+        glm::vec2(-1.2f, 0.8f),
+        3.0f
     );
 
     addObject("asteroid", asteroid3);
@@ -157,3 +157,4 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
         }
     }
 }
+
