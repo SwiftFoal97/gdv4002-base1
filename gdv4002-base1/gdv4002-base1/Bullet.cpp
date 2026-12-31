@@ -18,3 +18,9 @@ void Bullet::update(double tDelta) {
     position += velocity * (float)tDelta;
 
 }
+// set the bullets velocity
+void Bullet::setVelocity(glm::vec2 initVelocity) {
+
+    velocity = initVelocity;
+
+}

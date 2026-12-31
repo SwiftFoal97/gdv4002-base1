@@ -19,4 +19,6 @@ public:
 
     void update(double tDelta) override;
 
+    void setVelocity(glm::vec2 initVelocity);
+
 };

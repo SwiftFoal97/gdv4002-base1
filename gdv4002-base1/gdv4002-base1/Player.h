@@ -16,6 +16,7 @@ private:
     float accelerationSpeed;
 
     GLuint bulletTexture;
+    float bulletSpeed;
 public:
 
     Player(glm::vec2 initPosition,
@@ -25,5 +26,7 @@ public:
         GLuint initBulletTexture);
 
     void update(double tDelta) override;
+
+    void fireBullet();
 
 };
