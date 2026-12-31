@@ -81,6 +81,32 @@ int main(void) {
         3.0f
     );
 
+    // Create fourth asteroid - small and fast
+    Asteroid* asteroid4 = new Asteroid(
+        glm::vec2(-2.0f, -3.0f),
+        0.0f,
+        glm::vec2(0.3f, 0.3f),
+        asteroidTexture,
+        glm::vec2(-1.4f, 0.7f),
+        2.5f
+    );
+
+    addObject("asteroid", asteroid4);
+
+
+    // Create fifth asteroid - medium size
+    Asteroid* asteroid5 = new Asteroid(
+        glm::vec2(2.0f, 3.0f),
+        0.0f,
+        glm::vec2(0.5f, 0.5f),
+        asteroidTexture,
+        glm::vec2(0.7f, -1.2f),
+        -1.0f
+    );
+
+    addObject("asteroid", asteroid5);
+
+
     addObject("asteroid", asteroid3);
 
 
