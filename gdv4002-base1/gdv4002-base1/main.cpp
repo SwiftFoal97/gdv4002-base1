@@ -32,7 +32,7 @@ int main(void) {
     GLuint smallAsteroidTexture = loadTexture("Resources\\Textures\\asteroid_small.png");
 
     // Load the bullet texture
-    GLuint bulletTexture = loadTexture("Resources\\Textures\\satellite.png");
+    GLuint bulletTexture = loadTexture("Resources\\Textures\\bullet_energy.png");
 
 
     // Create the player object
